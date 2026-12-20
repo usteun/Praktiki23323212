@@ -1,0 +1,25 @@
+GENERATE 6,3
+
+* TRANSFER A,[B],C - с вероятностью A/1000 идём на метку B,
+* иначе - на метку C.
+* 700/1000 = 70% -> метка B (хлеб)
+* иначе -> W (вино)
+TRANSFER .700,HB,HW
+
+HB   QUEUE    Q_BREAD
+    SEIZE    S_BREAD
+    DEPART   Q_BREAD
+    ADVANCE  4,2
+    RELEASE  S_BREAD
+    TERMINATE
+
+HW   QUEUE    Q_WINE
+    SEIZE    S_WINE
+    DEPART   Q_WINE
+    ADVANCE  5,1
+    RELEASE  S_WINE
+    TERMINATE
+
+GENERATE 600
+TERMINATE 1
+START 1
